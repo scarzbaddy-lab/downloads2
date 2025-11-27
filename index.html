@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healing Programs - Break Patterns. Build Security. Become Whole.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .home-hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--space-xl) var(--space-md);
+      background: 
+        radial-gradient(ellipse at 20% 80%, rgba(201, 165, 92, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(127, 179, 211, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(176, 138, 166, 0.05) 0%, transparent 60%),
+        var(--color-bg);
+    }
+
+    .home-hero__content {
+      max-width: 900px;
+    }
+
+    .home-hero__tagline {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-md);
+    }
+
+    .home-hero h1 {
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: var(--space-md);
+    }
+
+    .home-hero h1 span {
+      display: block;
+      font-style: italic;
+      color: var(--color-bond);
+    }
+
+    .home-hero__subtitle {
+      font-size: 1.25rem;
+      color: var(--color-text-muted);
+      max-width: 600px;
+      margin: 0 auto var(--space-lg);
+    }
+
+    .home-hero__cta {
+      display: flex;
+      gap: var(--space-md);
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .program-card {
+      background: var(--color-bg-alt);
+      border: 1px solid var(--color-border);
+      padding: var(--space-lg);
+      transition: all var(--transition-medium);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .program-card:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      transform: translateY(-4px);
+    }
+
+    .program-card__badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: var(--space-md);
+    }
+
+    .program-card__badge--bond { background: var(--color-bond); color: var(--color-bg); }
+    .program-card__badge--anxious { background: var(--color-anxious); color: var(--color-bg); }
+    .program-card__badge--avoidant { background: var(--color-avoidant); color: var(--color-bg); }
+    .program-card__badge--fearful { background: var(--color-fearful); color: var(--color-bg); }
+    .program-card__badge--centered { background: var(--color-centered-man); color: var(--color-bg); }
+    .program-card__badge--complete { background: linear-gradient(90deg, var(--color-bond), var(--color-anxious)); color: var(--color-bg); }
+
+    .program-card__title {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      margin-bottom: var(--space-sm);
+    }
+
+    .program-card__tagline {
+      font-style: italic;
+      color: var(--color-text);
+      margin-bottom: var(--space-md);
+    }
+
+    .program-card__description {
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-md);
+      flex-grow: 1;
+    }
+
+    .program-card__meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .program-card__price {
+      font-size: 1.5rem;
+      font-weight: 300;
+    }
+
+    .program-card__link {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-text-muted);
+      transition: color var(--transition-fast);
+    }
+
+    .program-card__link:hover {
+      color: var(--color-text);
+    }
+
+    .quiz-cta {
+      background: var(--color-bg-alt);
+      text-align: center;
+    }
+
+    .quiz-cta__box {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: var(--space-xl);
+      border: 1px solid var(--color-border);
+      background: 
+        radial-gradient(ellipse at center, rgba(201, 165, 92, 0.05) 0%, transparent 70%);
+    }
+
+    .bundles-section {
+      background: var(--color-bg);
+    }
+
+    .bundle-card {
+      background: var(--color-bg-alt);
+      border: 2px solid var(--color-bond);
+      padding: var(--space-xl);
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .bundle-card__includes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-sm);
+      margin: var(--space-lg) 0;
+      text-align: left;
+    }
+
+    .bundle-card__includes li {
+      padding: var(--space-xs) 0;
+      color: var(--color-text-muted);
+    }
+
+    @media (max-width: 768px) {
+      .bundle-card__includes {
+        grid-template-columns: 1fr;
+      }
+      
+      .programs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="site-nav">
+    <div class="site-nav__inner">
+      <a href="/" class="site-nav__logo">Healing Programs</a>
+      <ul class="site-nav__links">
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#quiz">Take the Quiz</a></li>
+        <li><a href="#bundle">Complete Package</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="home-hero">
+    <div class="home-hero__content">
+      <p class="home-hero__tagline">Evidence-based healing programs</p>
+      <h1>Break the patterns.<br><span>Build the life.</span></h1>
+      <p class="home-hero__subtitle">
+        Comprehensive programs for trauma bonds, attachment wounds, and becoming the centered, secure person you were meant to be.
+      </p>
+      <div class="home-hero__cta">
+        <a href="#quiz" class="btn btn--primary btn--lg">Find Your Path</a>
+        <a href="#programs" class="btn btn--secondary btn--lg">Explore Programs</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quiz CTA -->
+  <section class="quiz-cta" id="quiz">
+    <div class="quiz-cta__box">
+      <h2>Not Sure Where to Start?</h2>
+      <p class="mt-md mb-lg" style="color: var(--color-text-muted); font-size: 1.1rem;">
+        Take our comprehensive pattern assessment to discover your attachment style, sabotage patterns, and core wounds. Get a personalized healing path based on your unique combination.
+      </p>
+      <a href="assessment/index.html" class="btn btn--primary btn--lg">Take the Assessment</a>
+      <p class="mt-md" style="font-size: 0.9rem; color: var(--color-text-muted);">60 questions. 10-12 minutes. Complete pattern map.</p>
+    </div>
+  </section>
+
+  <!-- Programs Grid -->
+  <section id="programs">
+    <div class="container">
+      <div class="text-center mb-xl">
+        <h2>Healing Programs</h2>
+        <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto;">
+          Each program addresses a specific pattern with curriculum, scripts, workbooks, and practical tools.
+        </p>
+      </div>
+
+      <div class="programs-grid">
+
+        <!-- Break The Trauma Bond -->
+        <div class="program-card">
+          <span class="program-card__badge program-card__badge--bond">5-Day Intensive</span>
+          <h3 class="program-card__title">Break The Trauma Bond</h3>
+          <p class="program-card__tagline">The lock isn't on the door. It's in your nervous system.</p>
+          <p class="program-card__description">
+            Understand why you can't leave, break the biochemical addiction, and build safety to finally get free. For anyone stuck in a relationship they know is harmful.
+          </p>
+          <div class="program-card__meta">
+            <span class="program-card__price">$47</span>
+            <a href="pages/break-the-bond.html" class="program-card__link">Learn More &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Anxious Healing -->
+        <div class="program-card">
+          <span class="program-card__badge program-card__badge--anxious">4-Week Program</span>
+          <h3 class="program-card__title">Anxious Healing</h3>
+          <p class="program-card__tagline">Stop the chase. Calm the spiral. Build security from within.</p>
+          <p class="program-card__description">
+            Learn to regulate your nervous system, stop chasing unavailable people, and build the internal security that makes healthy love possible.
+          </p>
+          <div class="program-card__meta">
+            <span class="program-card__price">$147</span>
+            <a href="pages/anxious-healing.html" class="program-card__link">Learn More &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Avoidant Healing -->
+        <div class="program-card">
+          <span class="program-card__badge program-card__badge--avoidant">6-Week Program</span>
+          <h3 class="program-card__title">Avoidant Healing</h3>
+          <p class="program-card__tagline">Safety first. Closeness later. Tiny steps repeated.</p>
+          <p class="program-card__description">
+            Stay present when conflict shows up. Ask for space without creating rupture. Build closeness through consistency, not intensity.
+          </p>
+          <div class="program-card__meta">
+            <span class="program-card__price">$197</span>
+            <a href="pages/avoidant-healing.html" class="program-card__link">Learn More &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Fearful-Avoidant -->
+        <div class="program-card">
+          <span class="program-card__badge program-card__badge--fearful">8-Week Track</span>
+          <h3 class="program-card__title">Fearful-Avoidant Healing</h3>
+          <p class="program-card__tagline">Both needs are valid. Both fears make sense.</p>
+          <p class="program-card__description">
+            For those caught between wanting closeness and fearing it. Learn to manage the push-pull, build trust safely, and find stability in connection.
+          </p>
+          <div class="program-card__meta">
+            <span class="program-card__price">$247</span>
+            <a href="pages/fearful-avoidant.html" class="program-card__link">Learn More &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Centered Man -->
+        <div class="program-card">
+          <span class="program-card__badge program-card__badge--centered">6-Week Program</span>
+          <h3 class="program-card__title">Centered Man Blueprint</h3>
+          <p class="program-card__tagline">Grounded. Clear. Unshakeable.</p>
+          <p class="program-card__description">
+            Build the internal foundation that makes you the calm center of your relationships. Lead from presence, communicate with clarity, embody security.
+          </p>
+          <div class="program-card__meta">
+            <span class="program-card__price">$147</span>
+            <a href="pages/centered-man.html" class="program-card__link">Learn More &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Centered Woman -->
+        <div class="program-card">
+          <span class="program-card__badge program-card__badge--centered">6-Week Program</span>
+          <h3 class="program-card__title">Centered Woman Blueprint</h3>
+          <p class="program-card__tagline">Rooted. Radiant. Receiving.</p>
+          <p class="program-card__description">
+            Own your voice, hold your boundaries, and receive the love that matches your worth. Feminine power through presence, not performance.
+          </p>
+          <div class="program-card__meta">
+            <span class="program-card__price">$147</span>
+            <a href="pages/centered-woman.html" class="program-card__link">Learn More &rarr;</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Complete Transformation Bundle -->
+  <section class="bundles-section section-dark" id="bundle">
+    <div class="container">
+      <div class="bundle-card">
+        <span class="program-card__badge program-card__badge--complete">Complete Package</span>
+        <h2 class="mt-md">Complete Transformation</h2>
+        <p class="mt-md" style="font-size: 1.1rem; color: var(--color-text);">
+          The full 12-week journey from trauma bond to centered, secure person.
+        </p>
+        
+        <ul class="bundle-card__includes">
+          <li>+ Break The Trauma Bond (5 days)</li>
+          <li>+ Attachment Healing (4 weeks)</li>
+          <li>+ Centered Blueprint (6 weeks)</li>
+          <li>+ All video lessons</li>
+          <li>+ All workbooks</li>
+          <li>+ All scripts libraries</li>
+          <li>+ Toolkits & references</li>
+          <li>+ Crisis toolkit</li>
+          <li>+ Lifetime access</li>
+        </ul>
+
+        <p style="font-size: 1.25rem; margin-bottom: var(--space-sm);">
+          <span style="text-decoration: line-through; color: var(--color-text-muted);">$441 if purchased separately</span>
+        </p>
+        <p class="program-card__price" style="font-size: 3rem; margin-bottom: var(--space-md);">$497</p>
+
+        <div style="display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap;">
+          <a href="pages/complete-transformation.html" class="btn btn--primary btn--lg">Men's Program</a>
+          <a href="pages/complete-transformation-women.html" class="btn btn--secondary btn--lg">Women's Program</a>
+        </div>
+
+        <p class="mt-md" style="font-size: 0.9rem; color: var(--color-text-muted);">30-day money-back guarantee</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="site-footer__grid">
+      <div class="site-footer__column">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="pages/break-the-bond.html">Break The Trauma Bond</a></li>
+          <li><a href="pages/anxious-healing.html">Anxious Healing</a></li>
+          <li><a href="pages/avoidant-healing.html">Avoidant Healing</a></li>
+          <li><a href="pages/fearful-avoidant.html">Fearful-Avoidant Track</a></li>
+          <li><a href="pages/centered-man.html">Centered Man</a></li>
+          <li><a href="pages/centered-woman.html">Centered Woman</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__column">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="assessment/index.html">Take the Assessment</a></li>
+          <li><a href="resources/crisis-emergency-toolkit.md">Crisis Toolkit</a></li>
+          <li><a href="resources/PROGRAMS-SUMMARY.md">Program Guide</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__column">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Privacy</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__column">
+        <h4>Crisis Resources</h4>
+        <ul>
+          <li>988 Suicide & Crisis Lifeline</li>
+          <li>DV Hotline: 1-800-799-7233</li>
+          <li>Crisis Text: Text HOME to 741741</li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <p>&copy; 2025 Healing Programs. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
+

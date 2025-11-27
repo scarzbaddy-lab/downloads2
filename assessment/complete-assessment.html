@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Pattern Assessment | Unscarred</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1e 100%);
+            color: #e8e8e8;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            color: #d4af37;
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+
+        .progress-container {
+            background: rgba(255, 255, 255, 0.1);
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #8b5cf6 0%, #d4af37 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 2em;
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            color: #a8a8a8;
+            font-size: 1.1em;
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .question-card.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-number {
+            color: #8b5cf6;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            margin-bottom: 25px;
+            color: #ffffff;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            padding: 18px 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.05em;
+        }
+
+        .option:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: #d4af37;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: rgba(139, 92, 246, 0.2);
+            border-color: #8b5cf6;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .intro-screen, .results-screen {
+            text-align: center;
+        }
+
+        .intro-screen h1 {
+            font-size: 3em;
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+
+        .intro-screen p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            color: #c8c8c8;
+            line-height: 1.8;
+        }
+
+        .results-screen {
+            display: none;
+        }
+
+        .results-screen.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .result-section {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .result-label {
+            color: #8b5cf6;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .result-value {
+            font-size: 1.8em;
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+
+        .result-description {
+            color: #c8c8c8;
+            line-height: 1.8;
+        }
+
+        .email-capture {
+            background: rgba(139, 92, 246, 0.1);
+            border: 2px solid #8b5cf6;
+            border-radius: 10px;
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        .email-capture h3 {
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+
+        .email-capture input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        .email-capture input:focus {
+            outline: none;
+            border-color: #d4af37;
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.8em;
+            }
+
+            .section-title {
+                font-size: 1.5em;
+            }
+
+            .question-text {
+                font-size: 1.1em;
+            }
+
+            .btn {
+                padding: 12px 25px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../index.html" style="display: inline-block; color: #a8a8a8; text-decoration: none; margin-bottom: 20px; font-size: 0.9em;">&larr; Back to Programs</a>
+        <div class="logo">🪞 UNSCARRED</div>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <!-- INTRO SCREEN -->
+        <div class="intro-screen" id="introScreen">
+            <h1>Complete Pattern Assessment</h1>
+            
+            <div style="background: rgba(139, 92, 246, 0.1); border: 2px solid #8b5cf6; border-radius: 10px; padding: 25px; margin: 30px 0; text-align: left;">
+                <h3 style="color: #d4af37; margin-bottom: 15px;">⚠️ This Is Not A Casual Quiz</h3>
+                <p style="margin-bottom: 15px;">This assessment is designed to identify trauma-hardened survival patterns in people who've been through complex trauma, narcissistic abuse, or severe relational wounds.</p>
+                <p style="margin-bottom: 15px;">Every question assumes dysfunction because that's what we're mapping - not whether you have patterns, but WHICH patterns you're running.</p>
+                <p style="margin-bottom: 0;">If you're here, you already know something's not right. This quiz helps you see exactly what that something is.</p>
+            </div>
+            
+            <p>This assessment maps your complete survival system across six dimensions: how you protect yourself in relationships, how you learned to attach, how you sabotage good things, what wounded you as a child, what you survived as an adult, and how your nervous system processes threat.</p>
+            
+            <p><strong>60 questions. 10-12 minutes. No bullshit. No "healthy" options.</strong></p>
+            
+            <p>Answer based on your automatic responses when you're triggered or overwhelmed - not who you are on your best day. Your nervous system knows the truth even when you don't want to admit it.</p>
+            
+            <button class="btn" onclick="startQuiz()">I'm Ready</button>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quizScreen" style="display: none;">
+            <div class="section-header" id="sectionHeader">
+                <div class="section-title" id="sectionTitle"></div>
+                <div class="section-subtitle" id="sectionSubtitle"></div>
+            </div>
+
+            <div id="questionsContainer"></div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()" disabled>Previous</button>
+                <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>Next</button>
+            </div>
+        </div>
+
+        <!-- RESULTS SCREEN -->
+        <div class="results-screen" id="resultsScreen">
+            <h1 style="margin-bottom: 40px;">Your Pattern Map</h1>
+            
+            <div class="result-section">
+                <div class="result-label">Mirror Archetype</div>
+                <div class="result-value" id="mirrorResult"></div>
+                <div class="result-description" id="mirrorDescription"></div>
+            </div>
+
+            <div class="result-section">
+                <div class="result-label">Attachment Style</div>
+                <div class="result-value" id="attachmentResult"></div>
+                <div class="result-description" id="attachmentDescription"></div>
+            </div>
+
+            <div class="result-section">
+                <div class="result-label">Sabotage Pattern</div>
+                <div class="result-value" id="sabotageResult"></div>
+                <div class="result-description" id="sabotageDescription"></div>
+            </div>
+
+            <div class="result-section">
+                <div class="result-label">Core Wounds</div>
+                <div class="result-value" id="woundsResult"></div>
+                <div class="result-description" id="woundsDescription"></div>
+            </div>
+
+            <div class="result-section">
+                <div class="result-label">Adult Trauma Layers</div>
+                <div class="result-value" id="adultTraumaResult"></div>
+                <div class="result-description" id="adultTraumaDescription"></div>
+            </div>
+
+            <div class="result-section">
+                <div class="result-label">Processing Style</div>
+                <div class="result-value" id="processingResult"></div>
+                <div class="result-description" id="processingDescription"></div>
+            </div>
+
+            <div class="email-capture">
+                <h3>Get Your Complete Pattern Analysis</h3>
+                <p style="margin-bottom: 20px;">Enter your email to receive your full results and personalized healing recommendations.</p>
+                <input type="email" id="emailInput" placeholder="your@email.com">
+                <button class="btn" onclick="submitEmail()">Send Me My Results</button>
+            </div>
+
+            <!-- PRODUCT RECOMMENDATIONS -->
+            <div id="productRecommendations" style="margin-top: 40px;">
+                <h2 style="color: #d4af37; text-align: center; margin-bottom: 30px;">Your Recommended Healing Path</h2>
+                
+                <div id="primaryRecommendation" class="result-section" style="border: 2px solid #d4af37; background: rgba(212, 175, 55, 0.1);">
+                    <div class="result-label">Based on Your Attachment Style</div>
+                    <div class="result-value" id="primaryProductName"></div>
+                    <div class="result-description" id="primaryProductDesc"></div>
+                    <a id="primaryProductLink" href="#" class="btn" style="display: inline-block; margin-top: 20px; background: linear-gradient(135deg, #d4af37 0%, #c9a55c 100%); color: #1a1a2e; text-decoration: none;">Learn More</a>
+                </div>
+
+                <div class="result-section" style="margin-top: 20px;">
+                    <div class="result-label">Complete Transformation</div>
+                    <div class="result-value">12-Week Full Journey</div>
+                    <div class="result-description">Get everything: Break The Trauma Bond + Attachment Healing + Centered Blueprint. The complete path from trauma patterns to secure, grounded presence.</div>
+                    <a href="../pages/complete-transformation.html" class="btn" style="display: inline-block; margin-top: 20px; margin-right: 10px; background: transparent; border: 1px solid #d4af37; color: #d4af37; text-decoration: none;">Men's Program - $497</a>
+                    <a href="../pages/complete-transformation-women.html" class="btn" style="display: inline-block; margin-top: 20px; background: transparent; border: 1px solid #d4af37; color: #d4af37; text-decoration: none;">Women's Program - $497</a>
+                </div>
+
+                <div style="text-align: center; margin-top: 40px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <p style="color: #a8a8a8; margin-bottom: 15px;">Need immediate support?</p>
+                    <a href="../resources/crisis-emergency-toolkit.md" style="color: #8b5cf6;">Access Crisis Toolkit</a>
+                    <span style="color: #666; margin: 0 10px;">|</span>
+                    <a href="../index.html" style="color: #8b5cf6;">View All Programs</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Inline all JavaScript to avoid loading issues
+    </script>
+
+    <script>
+// QUIZ DATA - 60 Questions across 6 dimensions
+
+const quizData = {
+    sections: [
+        {
+            id: 'mirror',
+            title: 'Mirror Archetype',
+            subtitle: 'How you survive relationships',
+            questions: [
+                {
+                    text: "When someone you care about is struggling, your first instinct is to:",
+                    options: [
+                        { text: "Drop everything and fix their problem", score: { fixer: 3 } },
+                        { text: "Analyze what went wrong and why", score: { analyzer: 3 } },
+                        { text: "Become whatever they need you to be", score: { chameleon: 3 } },
+                        { text: "Put on a brave face and stay positive for them", score: { performer: 3 } },
+                        { text: "Give them space because you don't want to be a burden", score: { vanisher: 3 } },
+                        { text: "Stay alert in case the situation becomes dangerous", score: { warrior: 3 } }
+                    ]
+                },
+                {
+                    text: "When conflict arises, you typically:",
+                    options: [
+                        { text: "Try to solve it immediately and make everyone okay", score: { fixer: 3 } },
+                        { text: "Need to understand every angle before responding", score: { analyzer: 3 } },
+                        { text: "Mirror the other person's energy to de-escalate", score: { chameleon: 3 } },
+                        { text: "Perform calm even when you're falling apart inside", score: { performer: 3 } },
+                        { text: "Disappear until it's safe to come back", score: { vanisher: 3 } },
+                        { text: "Go on high alert and prepare to defend yourself", score: { warrior: 3 } }
+                    ]
+                },
+                {
+                    text: "Your greatest fear in relationships is:",
+                    options: [
+                        { text: "Not being able to save the people you love", score: { fixer: 3 } },
+                        { text: "Making the wrong decision and ruining everything", score: { analyzer: 3 } },
+                        { text: "Being abandoned when you show your real self", score: { chameleon: 3 } },
+                        { text: "People seeing through your performance", score: { performer: 3 } },
+                        { text: "Being too much and pushing people away", score: { vanisher: 3 } },
+                        { text: "Letting your guard down and getting hurt again", score: { warrior: 3 } }
+                    ]
+                },
+                {
+                    text: "When you're overwhelmed, you tend to:",
+                    options: [
+                        { text: "Focus on other people's problems instead of your own", score: { fixer: 3 } },
+                        { text: "Spiral into overthinking and analysis paralysis", score: { analyzer: 3 } },
+                        { text: "Lose sense of who you are entirely", score: { chameleon: 3 } },
+                        { text: "Perform being fine until you crash in private", score: { performer: 3 } },
+                        { text: "Withdraw completely and go silent", score: { vanisher: 3 } },
+                        { text: "Stay hypervigilant and scan for threats constantly", score: { warrior: 3 } }
+                    ]
+                },
+                {
+                    text: "People would describe you as someone who:",
+                    options: [
+                        { text: "Always shows up to help, no matter what", score: { fixer: 3 } },
+                        { text: "Thinks deeply and sees all sides of everything", score: { analyzer: 3 } },
+                        { text: "Adapts easily to any situation or person", score: { chameleon: 3 } },
+                        { text: "Always has it together and stays positive", score: { performer: 3 } },
+                        { text: "Is quiet, easy-going, and doesn't ask for much", score: { vanisher: 3 } },
+                        { text: "Is strong, independent, and doesn't need anyone", score: { warrior: 3 } }
+                    ]
+                },
+                {
+                    text: "Your relationship to your own needs is:",
+                    options: [
+                        { text: "I prioritize everyone else's needs first", score: { fixer: 3 } },
+                        { text: "I intellectualize my needs instead of feeling them", score: { analyzer: 3 } },
+                        { text: "I don't know what my needs are anymore", score: { chameleon: 3 } },
+                        { text: "I perform having no needs to avoid being needy", score: { performer: 3 } },
+                        { text: "I make my needs as small as possible", score: { vanisher: 3 } },
+                        { text: "I've learned not to need anything from anyone", score: { warrior: 3 } }
+                    ]
+                },
+                {
+                    text: "When someone gets close to seeing the real you:",
+                    options: [
+                        { text: "I redirect attention to their problems instead", score: { fixer: 3 } },
+                        { text: "I explain and rationalize myself endlessly", score: { analyzer: 3 } },
+                        { text: "I shift into whoever they want me to be", score: { chameleon: 3 } },
+                        { text: "I perform a better version of myself", score: { performer: 3 } },
+                        { text: "I pull away before they can reject me", score: { vanisher: 3 } },
+                        { text: "I push them away first as protection", score: { warrior: 3 } }
+                    ]
+                },
+                {
+                    text: "Your biggest struggle is:",
+                    options: [
+                        { text: "I lose myself trying to save everyone else", score: { fixer: 3 } },
+                        { text: "I think so much I can't actually do anything", score: { analyzer: 3 } },
+                        { text: "I don't have a stable sense of who I am", score: { chameleon: 3 } },
+                        { text: "I can't stop performing even when I'm alone", score: { performer: 3 } },
+                        { text: "I make myself invisible to avoid being rejected", score: { vanisher: 3 } },
+                        { text: "I can't let my guard down even with safe people", score: { warrior: 3 } }
+                    ]
+                },
+                {
+                    text: "When you imagine a healthy relationship, it feels:",
+                    options: [
+                        { text: "Uncomfortable because I wouldn't know how to help", score: { fixer: 3 } },
+                        { text: "Scary because I couldn't predict or control it", score: { analyzer: 3 } },
+                        { text: "Impossible because they'd see I have no real self", score: { chameleon: 3 } },
+                        { text: "Terrifying because I couldn't maintain the performance", score: { performer: 3 } },
+                        { text: "Unreachable because I'd inevitably disappear", score: { vanisher: 3 } },
+                        { text: "Dangerous because I'd have to trust completely", score: { warrior: 3 } }
+                    ]
+                },
+                {
+                    text: "The pattern you're most tired of is:",
+                    options: [
+                        { text: "Sacrificing myself to rescue people who don't change", score: { fixer: 3 } },
+                        { text: "Analyzing everything to death and never taking action", score: { analyzer: 3 } },
+                        { text: "Losing myself in whoever I'm with", score: { chameleon: 3 } },
+                        { text: "Faking happiness while dying inside", score: { performer: 3 } },
+                        { text: "Disappearing when things get real", score: { vanisher: 3 } },
+                        { text: "Treating everyone like a potential threat", score: { warrior: 3 } }
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'attachment',
+            title: 'Attachment Style',
+            subtitle: 'How you learned to connect',
+            questions: [
+                {
+                    text: "When someone you're dating doesn't text back quickly:",
+                    options: [
+                        { text: "I spiral into panic that they're losing interest", score: { anxious: 3 } },
+                        { text: "I feel relieved to have space and don't really notice", score: { avoidant: 3 } },
+                        { text: "I panic AND pull away at the same time", score: { disorganized: 3 } },
+                        { text: "I assume they're busy and don't worry about it", score: { secure: 3 } }
+                    ]
+                },
+                {
+                    text: "Your comfort with emotional intimacy:",
+                    options: [
+                        { text: "I crave it desperately and fear losing it constantly", score: { anxious: 3 } },
+                        { text: "It feels suffocating and I need a lot of space", score: { avoidant: 3 } },
+                        { text: "I want it and fear it in equal measure", score: { disorganized: 3 } },
+                        { text: "I enjoy closeness but also value independence", score: { secure: 3 } }
+                    ]
+                },
+                {
+                    text: "When a relationship gets serious:",
+                    options: [
+                        { text: "I become more anxious and need constant reassurance", score: { anxious: 3 } },
+                        { text: "I start feeling trapped and want to pull away", score: { avoidant: 3 } },
+                        { text: "I want more closeness but sabotage it simultaneously", score: { disorganized: 3 } },
+                        { text: "I feel excited and capable of handling it", score: { secure: 3 } }
+                    ]
+                },
+                {
+                    text: "Your view of yourself in relationships:",
+                    options: [
+                        { text: "I'm not enough and need to earn love constantly", score: { anxious: 3 } },
+                        { text: "I'm fine alone and don't really need anyone", score: { avoidant: 3 } },
+                        { text: "I'm both unworthy and terrified of abandonment", score: { disorganized: 3 } },
+                        { text: "I'm worthy of love and capable of giving it", score: { secure: 3 } }
+                    ]
+                },
+                {
+                    text: "When your partner needs space:",
+                    options: [
+                        { text: "I panic and try to fix whatever I did wrong", score: { anxious: 3 } },
+                        { text: "I feel relieved and use it to pull further away", score: { avoidant: 3 } },
+                        { text: "I give them space but obsess over what it means", score: { disorganized: 3 } },
+                        { text: "I respect their need and trust they'll come back", score: { secure: 3 } }
+                    ]
+                },
+                {
+                    text: "Conflict in relationships makes you feel:",
+                    options: [
+                        { text: "Terrified of abandonment and desperate to fix it", score: { anxious: 3 } },
+                        { text: "Overwhelmed and wanting to shut down completely", score: { avoidant: 3 } },
+                        { text: "Chaotic - I fight and flee at the same time", score: { disorganized: 3 } },
+                        { text: "Uncomfortable but workable with communication", score: { secure: 3 } }
+                    ]
+                },
+                {
+                    text: "Your relationship to independence:",
+                    options: [
+                        { text: "I struggle with it and prefer constant connection", score: { anxious: 3 } },
+                        { text: "I prize it above almost everything else", score: { avoidant: 3 } },
+                        { text: "I claim I want it but panic when I have it", score: { disorganized: 3 } },
+                        { text: "I value both independence and connection", score: { secure: 3 } }
+                    ]
+                },
+                {
+                    text: "When you're upset, you:",
+                    options: [
+                        { text: "Need my partner to comfort me immediately", score: { anxious: 3 } },
+                        { text: "Deal with it alone and don't tell anyone", score: { avoidant: 3 } },
+                        { text: "Want comfort but push people away when they offer", score: { disorganized: 3 } },
+                        { text: "Can self-soothe but also accept support", score: { secure: 3 } }
+                    ]
+                },
+                {
+                    text: "Your typical relationship pattern is:",
+                    options: [
+                        { text: "I chase people who pull away from me", score: { anxious: 3 } },
+                        { text: "I pull away from people who want closeness", score: { avoidant: 3 } },
+                        { text: "I attract chaos and recreate familiar dysfunction", score: { disorganized: 3 } },
+                        { text: "I choose partners who can be consistent and real", score: { secure: 3 } }
+                    ]
+                },
+                {
+                    text: "Deep down, you believe:",
+                    options: [
+                        { text: "Love always leaves and I have to fight to keep it", score: { anxious: 3 } },
+                        { text: "Love is dangerous and I'm safer alone", score: { avoidant: 3 } },
+                        { text: "Love is both essential and terrifying", score: { disorganized: 3 } },
+                        { text: "Love is possible and I'm capable of it", score: { secure: 3 } }
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'sabotage',
+            title: 'Sabotage Pattern',
+            subtitle: 'How you blow things up',
+            questions: [
+                {
+                    text: "When things are going well, you tend to:",
+                    options: [
+                        { text: "Test people to see if they'll stay", score: { testing: 3 } },
+                        { text: "Convince yourself it won't last", score: { anticipating: 3 } },
+                        { text: "Push people away before they can leave", score: { preemptive: 3 } },
+                        { text: "Stop taking care of yourself", score: { abandoning: 3 } },
+                        { text: "Pick fights or create drama", score: { recreating: 3 } },
+                        { text: "Become someone else to keep it going", score: { performing: 3 } }
+                    ]
+                },
+                {
+                    text: "Your relationship to good things is:",
+                    options: [
+                        { text: "I don't trust them and need proof they're real", score: { testing: 3 } },
+                        { text: "I brace for when they'll inevitably end", score: { anticipating: 3 } },
+                        { text: "I ruin them before they can hurt me", score: { preemptive: 3 } },
+                        { text: "I don't feel I deserve them", score: { abandoning: 3 } },
+                        { text: "They feel boring compared to chaos", score: { recreating: 3 } },
+                        { text: "I work harder to earn them", score: { performing: 3 } }
+                    ]
+                },
+                {
+                    text: "When someone shows up consistently for you:",
+                    options: [
+                        { text: "I push harder to see if they'll break", score: { testing: 3 } },
+                        { text: "I wait for the other shoe to drop", score: { anticipating: 3 } },
+                        { text: "I find reasons to leave first", score: { preemptive: 3 } },
+                        { text: "I feel guilty and unworthy", score: { abandoning: 3 } },
+                        { text: "I miss the intensity of unstable relationships", score: { recreating: 3 } },
+                        { text: "I become whoever keeps them there", score: { performing: 3 } }
+                    ]
+                },
+                {
+                    text: "The sabotage pattern you recognize most:",
+                    options: [
+                        { text: "I create tests people always fail", score: { testing: 3 } },
+                        { text: "I catastrophize before anything bad happens", score: { anticipating: 3 } },
+                        { text: "I leave relationships that were actually good", score: { preemptive: 3 } },
+                        { text: "I neglect myself when things improve", score: { abandoning: 3 } },
+                        { text: "I create conflict because calm feels wrong", score: { recreating: 3 } },
+                        { text: "I change myself to avoid abandonment", score: { performing: 3 } }
+                    ]
+                },
+                {
+                    text: "Success and stability feel:",
+                    options: [
+                        { text: "Suspicious until proven otherwise", score: { testing: 3 } },
+                        { text: "Temporary and about to be taken away", score: { anticipating: 3 } },
+                        { text: "Dangerous and unfamiliar", score: { preemptive: 3 } },
+                        { text: "Wrong, like I stole them", score: { abandoning: 3 } },
+                        { text: "Boring compared to the familiar chaos", score: { recreating: 3 } },
+                        { text: "Exhausting to maintain", score: { performing: 3 } }
+                    ]
+                },
+                {
+                    text: "When you're happy, you:",
+                    options: [
+                        { text: "Question if it's real", score: { testing: 3 } },
+                        { text: "Prepare for when it ends", score: { anticipating: 3 } },
+                        { text: "Do something to ruin it", score: { preemptive: 3 } },
+                        { text: "Feel like I don't deserve it", score: { abandoning: 3 } },
+                        { text: "Feel uncomfortable in the calm", score: { recreating: 3 } },
+                        { text: "Work harder to keep performing it", score: { performing: 3 } }
+                    ]
+                },
+                {
+                    text: "Your core belief about good things:",
+                    options: [
+                        { text: "They're traps and I need to verify them", score: { testing: 3 } },
+                        { text: "They don't last and I should prepare", score: { anticipating: 3 } },
+                        { text: "They're not for me so I leave first", score: { preemptive: 3 } },
+                        { text: "I don't deserve them", score: { abandoning: 3 } },
+                        { text: "They're boring without struggle", score: { recreating: 3 } },
+                        { text: "They require constant effort to maintain", score: { performing: 3 } }
+                    ]
+                },
+                {
+                    text: "When life gets easier:",
+                    options: [
+                        { text: "I test if it's actually safe", score: { testing: 3 } },
+                        { text: "I wait anxiously for the crash", score: { anticipating: 3 } },
+                        { text: "I blow it up somehow", score: { preemptive: 3 } },
+                        { text: "I stop fighting for myself", score: { abandoning: 3 } },
+                        { text: "I create problems to feel normal", score: { recreating: 3 } },
+                        { text: "I perform harder to keep it easy", score: { performing: 3 } }
+                    ]
+                },
+                {
+                    text: "The pattern that hurts you most:",
+                    options: [
+                        { text: "Testing people until they leave", score: { testing: 3 } },
+                        { text: "Never letting myself enjoy anything", score: { anticipating: 3 } },
+                        { text: "Destroying good relationships", score: { preemptive: 3 } },
+                        { text: "Abandoning myself when I need me most", score: { abandoning: 3 } },
+                        { text: "Choosing chaos over peace", score: { recreating: 3 } },
+                        { text: "Losing myself to keep others", score: { performing: 3 } }
+                    ]
+                },
+                {
+                    text: "If you could stop one pattern:",
+                    options: [
+                        { text: "I'd stop pushing people away with tests", score: { testing: 3 } },
+                        { text: "I'd stop bracing for disaster constantly", score: { anticipating: 3 } },
+                        { text: "I'd stop leaving before being left", score: { preemptive: 3 } },
+                        { text: "I'd stop neglecting my own needs", score: { abandoning: 3 } },
+                        { text: "I'd stop recreating familiar pain", score: { recreating: 3 } },
+                        { text: "I'd stop changing myself for others", score: { performing: 3 } }
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'wounds',
+            title: 'Core Wounds',
+            subtitle: 'What hurt you first',
+            questions: [
+                {
+                    text: "Growing up, your emotional needs were:",
+                    options: [
+                        { text: "Ignored or dismissed as too much", score: { neglect: 3 } },
+                        { text: "Met only when you performed correctly", score: { conditional: 3 } },
+                        { text: "Unpredictable - sometimes met, sometimes punished", score: { inconsistent: 3 } },
+                        { text: "Seen as burdensome or inconvenient", score: { burden: 3 } }
+                    ]
+                },
+                {
+                    text: "As a child, you learned that:",
+                    options: [
+                        { text: "Your feelings didn't matter and you should push through", score: { neglect: 3 } },
+                        { text: "Love had conditions and you had to earn it", score: { conditional: 3 } },
+                        { text: "Safety was never guaranteed", score: { inconsistent: 3 } },
+                        { text: "You were responsible for others' emotions", score: { parentification: 3 } }
+                    ]
+                },
+                {
+                    text: "The message you internalized was:",
+                    options: [
+                        { text: "Your needs are too much", score: { neglect: 3 } },
+                        { text: "You have to be perfect to be loved", score: { conditional: 3 } },
+                        { text: "Nothing is safe or predictable", score: { inconsistent: 3 } },
+                        { text: "Your job is to take care of everyone else", score: { parentification: 3 } }
+                    ]
+                },
+                {
+                    text: "Your childhood role was:",
+                    options: [
+                        { text: "The invisible one who didn't ask for anything", score: { neglect: 3 } },
+                        { text: "The perfect one who never made mistakes", score: { conditional: 3 } },
+                        { text: "The anxious one always waiting for disaster", score: { inconsistent: 3 } },
+                        { text: "The caretaker who fixed everyone's problems", score: { parentification: 3 } }
+                    ]
+                },
+                {
+                    text: "When you made mistakes as a child:",
+                    options: [
+                        { text: "No one noticed or cared", score: { neglect: 3 } },
+                        { text: "Love was withdrawn until you fixed it", score: { conditional: 3 } },
+                        { text: "The reaction was unpredictable and scary", score: { inconsistent: 3 } },
+                        { text: "You were made responsible for others' reactions", score: { parentification: 3 } }
+                    ]
+                },
+                {
+                    text: "Your parents' emotional state:",
+                    options: [
+                        { text: "Was never about you - they were checked out", score: { neglect: 3 } },
+                        { text: "Depended on your performance and behavior", score: { conditional: 3 } },
+                        { text: "Changed without warning or reason", score: { inconsistent: 3 } },
+                        { text: "Became your responsibility to manage", score: { parentification: 3 } }
+                    ]
+                },
+                {
+                    text: "The core wound that still affects you:",
+                    options: [
+                        { text: "I learned I don't matter", score: { neglect: 3 } },
+                        { text: "I learned love is earned through perfection", score: { conditional: 3 } },
+                        { text: "I learned the world is dangerous", score: { inconsistent: 3 } },
+                        { text: "I learned my needs come last", score: { parentification: 3 } }
+                    ]
+                },
+                {
+                    text: "Your relationship to asking for help:",
+                    options: [
+                        { text: "I don't bother - no one will show up anyway", score: { neglect: 3 } },
+                        { text: "I have to prove I've earned it first", score: { conditional: 3 } },
+                        { text: "I'm terrified of what response I'll get", score: { inconsistent: 3 } },
+                        { text: "I help others instead of asking for myself", score: { parentification: 3 } }
+                    ]
+                },
+                {
+                    text: "The childhood experience that shaped you most:",
+                    options: [
+                        { text: "Being consistently unseen and unheard", score: { neglect: 3 } },
+                        { text: "Only receiving love when I was 'good'", score: { conditional: 3 } },
+                        { text: "Never knowing if I was safe or in danger", score: { inconsistent: 3 } },
+                        { text: "Being the parent when I needed parenting", score: { parentification: 3 } }
+                    ]
+                },
+                {
+                    text: "Your deepest childhood wound was:",
+                    options: [
+                        { text: "Emotional abandonment and neglect", score: { neglect: 3 } },
+                        { text: "Conditional love and constant evaluation", score: { conditional: 3 } },
+                        { text: "Chaos and unpredictability", score: { inconsistent: 3 } },
+                        { text: "Parentification and lost childhood", score: { parentification: 3 } }
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'adult',
+            title: 'Adult Trauma Layers',
+            subtitle: 'What you survived after childhood',
+            questions: [
+                {
+                    text: "In adult relationships, you've experienced:",
+                    options: [
+                        { text: "Narcissistic abuse and gaslighting", score: { narcissistic: 3 } },
+                        { text: "Betrayal trauma from infidelity", score: { betrayal: 3 } },
+                        { text: "Abandonment after deep connection", score: { abandonment: 3 } },
+                        { text: "Coercive control and isolation", score: { coercive: 3 } }
+                    ]
+                },
+                {
+                    text: "The adult trauma that broke you was:",
+                    options: [
+                        { text: "Someone dismantling my reality systematically", score: { narcissistic: 3 } },
+                        { text: "Trust being completely shattered", score: { betrayal: 3 } },
+                        { text: "Being discarded after giving everything", score: { abandonment: 3 } },
+                        { text: "My autonomy being slowly erased", score: { coercive: 3 } }
+                    ]
+                },
+                {
+                    text: "After that relationship, you:",
+                    options: [
+                        { text: "Questioned your own sanity and perception", score: { narcissistic: 3 } },
+                        { text: "Lost the ability to trust anyone", score: { betrayal: 3 } },
+                        { text: "Became terrified of being left again", score: { abandonment: 3 } },
+                        { text: "Had to rebuild your entire sense of self", score: { coercive: 3 } }
+                    ]
+                },
+                {
+                    text: "The lasting impact has been:",
+                    options: [
+                        { text: "Hypervigilance for manipulation", score: { narcissistic: 3 } },
+                        { text: "Inability to believe anyone's words", score: { betrayal: 3 } },
+                        { text: "Terror of intimacy and loss", score: { abandonment: 3 } },
+                        { text: "Difficulty making my own decisions", score: { coercive: 3 } }
+                    ]
+                },
+                {
+                    text: "What you're still healing from:",
+                    options: [
+                        { text: "Having my reality denied and twisted", score: { narcissistic: 3 } },
+                        { text: "Being lied to while trusting completely", score: { betrayal: 3 } },
+                        { text: "Being loved then thrown away", score: { abandonment: 3 } },
+                        { text: "Having my choices controlled by someone else", score: { coercive: 3 } }
+                    ]
+                },
+                {
+                    text: "Your trauma response in new relationships:",
+                    options: [
+                        { text: "I over-analyze everything for red flags", score: { narcissistic: 3 } },
+                        { text: "I test people's honesty constantly", score: { betrayal: 3 } },
+                        { text: "I expect abandonment and brace for it", score: { abandonment: 3 } },
+                        { text: "I struggle to assert my needs", score: { coercive: 3 } }
+                    ]
+                },
+                {
+                    text: "The adult wound that changed everything:",
+                    options: [
+                        { text: "Being psychologically manipulated", score: { narcissistic: 3 } },
+                        { text: "Having trust weaponized against me", score: { betrayal: 3 } },
+                        { text: "Being left when I was most vulnerable", score: { abandonment: 3 } },
+                        { text: "Losing myself in someone else's control", score: { coercive: 3 } }
+                    ]
+                },
+                {
+                    text: "What you're most afraid of repeating:",
+                    options: [
+                        { text: "Being gaslit into doubting reality", score: { narcissistic: 3 } },
+                        { text: "Trusting someone who's lying", score: { betrayal: 3 } },
+                        { text: "Loving someone who leaves", score: { abandonment: 3 } },
+                        { text: "Giving up my autonomy again", score: { coercive: 3 } }
+                    ]
+                },
+                {
+                    text: "The trauma pattern you recognize:",
+                    options: [
+                        { text: "Attracting people who distort reality", score: { narcissistic: 3 } },
+                        { text: "Choosing people who can't be honest", score: { betrayal: 3 } },
+                        { text: "Getting close to people who leave", score: { abandonment: 3 } },
+                        { text: "Dating people who need to control", score: { coercive: 3 } }
+                    ]
+                },
+                {
+                    text: "What you need to heal from most:",
+                    options: [
+                        { text: "Narcissistic abuse and reality distortion", score: { narcissistic: 3 } },
+                        { text: "Betrayal and broken trust", score: { betrayal: 3 } },
+                        { text: "Abandonment after vulnerability", score: { abandonment: 3 } },
+                        { text: "Coercive control and lost autonomy", score: { coercive: 3 } }
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'processing',
+            title: 'Processing Style',
+            subtitle: 'How your nervous system fights',
+            questions: [
+                {
+                    text: "When threat appears, your body automatically:",
+                    options: [
+                        { text: "Prepares to attack or defend aggressively", score: { fight: 3 } },
+                        { text: "Prepares to escape or run", score: { flight: 3 } },
+                        { text: "Shuts down and goes numb", score: { freeze: 3 } },
+                        { text: "Becomes compliant and appeasing", score: { fawn: 3 } }
+                    ]
+                },
+                {
+                    text: "Under stress, you tend to:",
+                    options: [
+                        { text: "Get angry and confrontational", score: { fight: 3 } },
+                        { text: "Want to leave or escape the situation", score: { flight: 3 } },
+                        { text: "Dissociate and check out mentally", score: { freeze: 3 } },
+                        { text: "Try to fix things and make everyone okay", score: { fawn: 3 } }
+                    ]
+                },
+                {
+                    text: "Your primary survival mode is:",
+                    options: [
+                        { text: "Hypervigilance and readiness to defend", score: { fight: 3 } },
+                        { text: "Constant scanning for exit strategies", score: { flight: 3 } },
+                        { text: "Numbing out and emotional shutdown", score: { freeze: 3 } },
+                        { text: "People-pleasing and self-abandonment", score: { fawn: 3 } }
+                    ]
+                },
+                {
+                    text: "When conflict happens, you:",
+                    options: [
+                        { text: "Stand your ground and fight back", score: { fight: 3 } },
+                        { text: "Want to leave immediately", score: { flight: 3 } },
+                        { text: "Go blank and can't respond", score: { freeze: 3 } },
+                        { text: "Try to smooth things over", score: { fawn: 3 } }
+                    ]
+                },
+                {
+                    text: "Your body's fear response looks like:",
+                    options: [
+                        { text: "Adrenaline rush and aggression", score: { fight: 3 } },
+                        { text: "Racing heart and urge to run", score: { flight: 3 } },
+                        { text: "Feeling paralyzed and stuck", score: { freeze: 3 } },
+                        { text: "Anxiety and need to fix everything", score: { fawn: 3 } }
+                    ]
+                },
+                {
+                    text: "When you feel unsafe, you:",
+                    options: [
+                        { text: "Become defensive and combative", score: { fight: 3 } },
+                        { text: "Look for ways to escape", score: { flight: 3 } },
+                        { text: "Shut down and can't move", score: { freeze: 3 } },
+                        { text: "Try to be whatever keeps the peace", score: { fawn: 3 } }
+                    ]
+                },
+                {
+                    text: "Your automatic response to danger is:",
+                    options: [
+                        { text: "Attack before being attacked", score: { fight: 3 } },
+                        { text: "Get out before getting hurt", score: { flight: 3 } },
+                        { text: "Play dead and wait it out", score: { freeze: 3 } },
+                        { text: "Become useful so I'm not a target", score: { fawn: 3 } }
+                    ]
+                },
+                {
+                    text: "The way you process overwhelm:",
+                    options: [
+                        { text: "I get angry and aggressive", score: { fight: 3 } },
+                        { text: "I need to move, leave, do something", score: { flight: 3 } },
+                        { text: "I shut down completely", score: { freeze: 3 } },
+                        { text: "I become helpful and accommodating", score: { fawn: 3 } }
+                    ]
+                },
+                {
+                    text: "Your nervous system's default setting:",
+                    options: [
+                        { text: "Ready for battle at all times", score: { fight: 3 } },
+                        { text: "Ready to bolt at any moment", score: { flight: 3 } },
+                        { text: "Collapsed and disconnected", score: { freeze: 3 } },
+                        { text: "Scanning to please and appease", score: { fawn: 3 } }
+                    ]
+                },
+                {
+                    text: "When triggered, you're most likely to:",
+                    options: [
+                        { text: "Lash out or push back hard", score: { fight: 3 } },
+                        { text: "Physically or emotionally flee", score: { flight: 3 } },
+                        { text: "Go numb and dissociate", score: { freeze: 3 } },
+                        { text: "Over-function and fix everything", score: { fawn: 3 } }
+                    ]
+                }
+            ]
+        }
+    ]
+};
+// QUIZ LOGIC AND SCORING
+
+let currentSection = 0;
+let currentQuestion = 0;
+let answers = {};
+
+// Result descriptions for each pattern
+const results = {
+    mirror: {
+        fixer: {
+            name: "The Fixer",
+            description: "You survive by rescuing. Drop everything, solve everyone's problems, lose yourself in their chaos. You can't watch people struggle without intervening, even when it costs you everything. Your worth is measured in how much you can save others. The problem? You're drowning while keeping everyone else afloat."
+        },
+        analyzer: {
+            name: "The Analyzer",
+            description: "You survive by thinking. Every angle analyzed, every outcome predicted, every feeling intellectualized into submission. Your mind is a fortress that keeps you safe from feeling anything too deeply. The problem? All that analysis keeps you paralyzed, watching life from a distance instead of living it."
+        },
+        chameleon: {
+            name: "The Chameleon",
+            description: "You survive by shapeshifting. Become whoever they need, mirror their energy, disappear into their expectations. You're so good at reading rooms and matching vibes that you've forgotten who you are when no one's watching. The problem? There's no stable self underneath all those masks."
+        },
+        performer: {
+            name: "The Performer",
+            description: "You survive by performing. Always on, always perfect, always the right version for the audience. You've mastered the art of looking fine while falling apart inside. The problem? The performance never stops, even when you're alone, and you're exhausted from the show."
+        },
+        vanisher: {
+            name: "The Vanisher",
+            description: "You survive by disappearing. Make yourself small, invisible, gone. When conflict comes, you vanish. When attention turns your way, you shrink. You've mastered taking up no space, making no waves, being no trouble. The problem? You're so good at disappearing that you've lost yourself entirely."
+        },
+        warrior: {
+            name: "The Warrior",
+            description: "You survive by fighting. Hypervigilant, armored, ready for battle at all times. You can't let your guard down because the last time you did, you got hurt. Everyone's a potential threat until proven otherwise. The problem? You're exhausted from constant vigilance, and your armor is crushing you."
+        }
+    },
+    attachment: {
+        anxious: {
+            name: "Anxious Attachment",
+            description: "You learned love is scarce and must be fought for. Constant fear of abandonment, desperate for reassurance, hypervigilant to any sign of distance. You cling tighter when people pull away, chase harder when they run. The panic of potential loss drives everything you do in relationships."
+        },
+        avoidant: {
+            name: "Avoidant Attachment",
+            description: "You learned closeness is dangerous and independence is safety. Intimacy feels suffocating, emotional needs feel like weakness, vulnerability is a threat. You pull away when people get close, deactivate when things get real. Connection terrifies you more than being alone."
+        },
+        disorganized: {
+            name: "Disorganized Attachment",
+            description: "You learned that love is both essential and terrifying. You crave connection and fear it simultaneously, want closeness but sabotage it, need people but push them away. Your nervous system can't decide if people are safe or dangerous, so you live in constant internal conflict."
+        },
+        secure: {
+            name: "Secure Attachment",
+            description: "You learned that connection is possible and safe. You can be intimate without losing yourself, independent without isolating, vulnerable without catastrophizing. You're either naturally secure or have done significant healing work to earn this."
+        }
+    },
+    sabotage: {
+        testing: {
+            name: "The Tester",
+            description: "You blow things up by testing them to death. Push people's boundaries, create impossible standards, set traps they can't pass. You're checking if they'll stay, but your tests are designed for failure. You're so busy looking for proof of betrayal that you create it."
+        },
+        anticipating: {
+            name: "The Anticipator",
+            description: "You blow things up by bracing for disaster. Good things can't be trusted, so you catastrophize before they can hurt you. You're so busy preparing for the inevitable end that you miss what's actually happening now. Your fear of loss creates the loss."
+        },
+        preemptive: {
+            name: "The Preemptive Striker",
+            description: "You blow things up by leaving first. Abandon before being abandoned, reject before being rejected, destroy before being destroyed. You'd rather control the ending than risk the pain of being left. Problem is, you're leaving relationships that might have lasted."
+        },
+        abandoning: {
+            name: "The Self-Abandoner",
+            description: "You blow things up by abandoning yourself. When things get good, you stop taking care of yourself. You don't deserve good things, so you unconsciously destroy them by neglecting your own needs. You sabotage from the inside out."
+        },
+        recreating: {
+            name: "The Chaos Recreator",
+            description: "You blow things up by creating familiar pain. Stability feels wrong, so you manufacture drama. Pick fights, create problems, choose chaos over peace. Your nervous system only knows how to function in crisis, so you create crises to feel normal."
+        },
+        performing: {
+            name: "The Performer",
+            description: "You blow things up by becoming someone else. Change yourself to keep people, perform versions they'll love, lose your real self in the process. Eventually you can't maintain the performance, and the whole thing collapses when the real you emerges."
+        }
+    },
+    wounds: {
+        neglect: {
+            name: "Emotional Neglect",
+            description: "Your emotional needs were consistently ignored or dismissed. You learned your feelings didn't matter, that you should push through, that asking for attention made you weak or burdensome. Now you struggle to identify or voice your needs because you were taught they were invisible."
+        },
+        conditional: {
+            name: "Conditional Love",
+            description: "Love came with strings attached - behave correctly, perform well, be perfect, earn approval. You learned affection was a reward for good behavior, not a given. Now you believe you must constantly earn love and that your inherent self isn't enough."
+        },
+        inconsistent: {
+            name: "Inconsistent Caregiving",
+            description: "Safety was unpredictable - sometimes met, sometimes punished, never reliable. You couldn't predict if your needs would be welcomed or rejected. Now you live in constant anxiety because you learned the world is fundamentally unsafe and people are unreliable."
+        },
+        parentification: {
+            name: "Parentification",
+            description: "You were made responsible for others' emotional needs when you needed parenting yourself. Your job was to manage their feelings, fix their problems, be the adult when you were still a child. Now you struggle to receive care because you were trained to give it."
+        }
+    },
+    adult: {
+        narcissistic: {
+            name: "Narcissistic Abuse Survivor",
+            description: "Someone systematically dismantled your reality. Gaslighting, manipulation, projection, blame-shifting. They rewrote your perception until you couldn't trust your own mind. Now you second-guess everything, over-analyze for red flags, and struggle to trust your gut because it was weaponized against you."
+        },
+        betrayal: {
+            name: "Betrayal Trauma Survivor",
+            description: "Trust was completely shattered when someone you loved lied, cheated, or deceived you while you believed them completely. The person you thought you knew was a stranger. Now you can't take anyone's words at face value, test people constantly, and struggle to believe anyone's honesty."
+        },
+        abandonment: {
+            name: "Abandonment Trauma Survivor",
+            description: "You were left when you were most vulnerable, discarded after giving everything, thrown away after deep connection. The person who promised to stay left. Now you expect abandonment, brace for it constantly, and struggle to trust that anyone will actually stick around."
+        },
+        coercive: {
+            name: "Coercive Control Survivor",
+            description: "Your autonomy was slowly erased by someone who controlled your choices, isolated you, and made decisions for you. You lost yourself in someone else's will. Now you struggle to assert boundaries, make your own choices, and trust your own judgment because it was systematically dismantled."
+        }
+    },
+    processing: {
+        fight: {
+            name: "Fight Response Dominant",
+            description: "Your nervous system's default is combat mode. When threat appears, you attack, defend, push back. You're hypervigilant, ready to protect yourself aggressively, quick to anger when boundaries are crossed. You survived by fighting, and now your body stays ready for battle even when you're safe."
+        },
+        flight: {
+            name: "Flight Response Dominant",
+            description: "Your nervous system's default is escape mode. When threat appears, you run - physically or emotionally. You're always scanning for exits, ready to bolt, need movement and space when overwhelmed. You survived by fleeing, and now your body stays ready to leave even when you're safe."
+        },
+        freeze: {
+            name: "Freeze Response Dominant",
+            description: "Your nervous system's default is shutdown mode. When threat appears, you go numb, dissociate, can't move or think. You disconnect from your body and emotions to survive overwhelm. You survived by playing dead, and now your body collapses under stress even when action is possible."
+        },
+        fawn: {
+            name: "Fawn Response Dominant",
+            description: "Your nervous system's default is appease mode. When threat appears, you become helpful, compliant, accommodating. You survived by being useful, by not being a target, by making yourself valuable to dangerous people. Now you abandon yourself automatically to keep others comfortable."
+        }
+    }
+};
+
+function startQuiz() {
+    document.getElementById('introScreen').style.display = 'none';
+    document.getElementById('quizScreen').style.display = 'block';
+    loadSection();
+}
+
+function loadSection() {
+    const section = quizData.sections[currentSection];
+    document.getElementById('sectionTitle').textContent = section.title;
+    document.getElementById('sectionSubtitle').textContent = section.subtitle;
+    
+    const container = document.getElementById('questionsContainer');
+    container.innerHTML = '';
+    
+    section.questions.forEach((q, index) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = `question-${index}`;
+        if (index === 0) card.classList.add('active');
+        
+        card.innerHTML = `
+            <div class="question-number">Question ${currentSection * 10 + index + 1} of 60</div>
+            <div class="question-text">${q.text}</div>
+            <div class="options">
+                ${q.options.map((opt, i) => `
+                    <div class="option" onclick="selectOption(${index}, ${i}, '${section.id}')">
+                        ${opt.text}
+                    </div>
+                `).join('')}
+            </div>
+        `;
+        
+        container.appendChild(card);
+    });
+    
+    currentQuestion = 0;
+    updateButtons();
+    updateProgress();
+}
+
+function selectOption(questionIndex, optionIndex, sectionId) {
+    const section = quizData.sections[currentSection];
+    const question = section.questions[questionIndex];
+    const option = question.options[optionIndex];
+    
+    // Store answer
+    if (!answers[sectionId]) answers[sectionId] = {};
+    answers[sectionId][questionIndex] = option.score;
+    
+    // Update UI
+    const card = document.getElementById(`question-${questionIndex}`);
+    const options = card.querySelectorAll('.option');
+    options.forEach((opt, i) => {
+        opt.classList.remove('selected');
+        if (i === optionIndex) opt.classList.add('selected');
+    });
+    
+    updateButtons();
+}
+
+function nextQuestion() {
+    const section = quizData.sections[currentSection];
+    const currentCard = document.getElementById(`question-${currentQuestion}`);
+    
+    if (currentQuestion < section.questions.length - 1) {
+        // Next question in same section
+        currentCard.classList.remove('active');
+        currentQuestion++;
+        document.getElementById(`question-${currentQuestion}`).classList.add('active');
+        updateButtons();
+        updateProgress();
+    } else if (currentSection < quizData.sections.length - 1) {
+        // Next section
+        currentSection++;
+        loadSection();
+    } else {
+        // Quiz complete
+        showResults();
+    }
+}
+
+function previousQuestion() {
+    const currentCard = document.getElementById(`question-${currentQuestion}`);
+    
+    if (currentQuestion > 0) {
+        // Previous question in same section
+        currentCard.classList.remove('active');
+        currentQuestion--;
+        document.getElementById(`question-${currentQuestion}`).classList.add('active');
+        updateButtons();
+        updateProgress();
+    } else if (currentSection > 0) {
+        // Previous section
+        currentSection--;
+        const section = quizData.sections[currentSection];
+        loadSection();
+        currentQuestion = section.questions.length - 1;
+        document.getElementById(`question-${currentQuestion}`).classList.add('active');
+        // Hide all other questions
+        section.questions.forEach((q, i) => {
+            if (i !== currentQuestion) {
+                document.getElementById(`question-${i}`).classList.remove('active');
+            }
+        });
+    }
+}
+
+function updateButtons() {
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const section = quizData.sections[currentSection];
+    
+    // Previous button
+    prevBtn.disabled = currentSection === 0 && currentQuestion === 0;
+    
+    // Next button
+    const sectionId = section.id;
+    const hasAnswer = answers[sectionId] && answers[sectionId][currentQuestion];
+    nextBtn.disabled = !hasAnswer;
+    
+    // Update next button text
+    if (currentSection === quizData.sections.length - 1 && 
+        currentQuestion === section.questions.length - 1) {
+        nextBtn.textContent = 'See Results';
+    } else {
+        nextBtn.textContent = 'Next';
+    }
+}
+
+function updateProgress() {
+    const totalQuestions = 60;
+    const answeredQuestions = Object.values(answers).reduce((sum, section) => {
+        return sum + Object.keys(section).length;
+    }, 0);
+    
+    const progress = (answeredQuestions / totalQuestions) * 100;
+    document.getElementById('progressBar').style.width = progress + '%';
+}
+
+function calculateResults() {
+    const finalResults = {};
+    
+    // Calculate score for each dimension
+    Object.keys(answers).forEach(sectionId => {
+        const sectionAnswers = answers[sectionId];
+        const scores = {};
+        
+        // Aggregate scores
+        Object.values(sectionAnswers).forEach(answerScore => {
+            Object.keys(answerScore).forEach(pattern => {
+                if (!scores[pattern]) scores[pattern] = 0;
+                scores[pattern] += answerScore[pattern];
+            });
+        });
+        
+        // Find highest scoring pattern
+        let maxScore = 0;
+        let topPattern = '';
+        Object.keys(scores).forEach(pattern => {
+            if (scores[pattern] > maxScore) {
+                maxScore = scores[pattern];
+                topPattern = pattern;
+            }
+        });
+        
+        finalResults[sectionId] = topPattern;
+    });
+    
+    return finalResults;
+}
+
+function showResults() {
+    document.getElementById('quizScreen').style.display = 'none';
+    document.getElementById('resultsScreen').classList.add('active');
+    
+    const finalResults = calculateResults();
+    
+    // Display Mirror Archetype
+    const mirrorPattern = finalResults.mirror;
+    document.getElementById('mirrorResult').textContent = results.mirror[mirrorPattern].name;
+    document.getElementById('mirrorDescription').textContent = results.mirror[mirrorPattern].description;
+    
+    // Display Attachment Style
+    const attachmentPattern = finalResults.attachment;
+    document.getElementById('attachmentResult').textContent = results.attachment[attachmentPattern].name;
+    document.getElementById('attachmentDescription').textContent = results.attachment[attachmentPattern].description;
+    
+    // Display Sabotage Pattern
+    const sabotagePattern = finalResults.sabotage;
+    document.getElementById('sabotageResult').textContent = results.sabotage[sabotagePattern].name;
+    document.getElementById('sabotageDescription').textContent = results.sabotage[sabotagePattern].description;
+    
+    // Display Core Wounds
+    const woundsPattern = finalResults.wounds;
+    document.getElementById('woundsResult').textContent = results.wounds[woundsPattern].name;
+    document.getElementById('woundsDescription').textContent = results.wounds[woundsPattern].description;
+    
+    // Display Adult Trauma
+    const adultPattern = finalResults.adult;
+    document.getElementById('adultTraumaResult').textContent = results.adult[adultPattern].name;
+    document.getElementById('adultTraumaDescription').textContent = results.adult[adultPattern].description;
+    
+    // Display Processing Style
+    const processingPattern = finalResults.processing;
+    document.getElementById('processingResult').textContent = results.processing[processingPattern].name;
+    document.getElementById('processingDescription').textContent = results.processing[processingPattern].description;
+    
+    // Store results for email submission
+    window.userResults = finalResults;
+    
+    // Show product recommendations based on attachment style
+    showProductRecommendations(attachmentPattern, adultPattern);
+}
+
+// Product recommendation logic
+function showProductRecommendations(attachmentStyle, adultTrauma) {
+    const productMap = {
+        anxious: {
+            name: "Anxious Healing Program",
+            desc: "Stop the chase. Calm the spiral. Build security from within. This 4-week program teaches you to regulate your nervous system and stop chasing unavailable people.",
+            link: "../pages/anxious-healing.html",
+            price: "$147"
+        },
+        avoidant: {
+            name: "Avoidant Healing Program", 
+            desc: "Safety first. Closeness later. Learn to stay present when conflict shows up, ask for space without creating rupture, and build closeness through consistency.",
+            link: "../pages/avoidant-healing.html",
+            price: "$197"
+        },
+        disorganized: {
+            name: "Fearful-Avoidant Healing Track",
+            desc: "Both needs are valid. Both fears make sense. This 8-week track helps you manage the push-pull, build trust safely, and find stability in connection.",
+            link: "../pages/fearful-avoidant.html",
+            price: "$247"
+        },
+        secure: {
+            name: "Centered Blueprint",
+            desc: "You've done the work to become secure. Now optimize with the Centered program - build even deeper presence, clarity, and grounded leadership in relationships.",
+            link: "../pages/centered-man.html",
+            price: "$147"
+        }
+    };
+    
+    // Check if they have trauma bond indicators
+    if (adultTrauma === 'narcissistic' || adultTrauma === 'coercive') {
+        document.getElementById('primaryProductName').textContent = "Break The Trauma Bond (Start Here)";
+        document.getElementById('primaryProductDesc').textContent = "Based on your Adult Trauma results, we recommend starting with Break The Trauma Bond. This 5-day intensive helps you understand why you can't leave, break the biochemical addiction, and build safety to finally get free.";
+        document.getElementById('primaryProductLink').href = "../pages/break-the-bond.html";
+        document.getElementById('primaryProductLink').textContent = "Start Here - $47";
+    } else {
+        const product = productMap[attachmentStyle];
+        document.getElementById('primaryProductName').textContent = product.name;
+        document.getElementById('primaryProductDesc').textContent = product.desc;
+        document.getElementById('primaryProductLink').href = product.link;
+        document.getElementById('primaryProductLink').textContent = "Learn More - " + product.price;
+    }
+}
+
+function submitEmail() {
+    const email = document.getElementById('emailInput').value;
+    
+    if (!email || !email.includes('@')) {
+        alert('Please enter a valid email address');
+        return;
+    }
+    
+    // TODO: Connect to MailerLite API
+    // For now, just show confirmation
+    console.log('Email:', email);
+    console.log('Results:', window.userResults);
+    
+    alert('Your complete results have been sent to ' + email + '!\n\nCheck your inbox for your personalized healing roadmap and product recommendations.');
+    
+    // In production, this would send to MailerLite:
+    // - User's email
+    // - All 6 pattern results
+    // - Timestamp
+    // - Tag them by their patterns for segmentation
+}
+    </script>
+</body>
+</html>

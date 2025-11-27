@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pattern Assessment | Find Your Healing Path</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Source Sans Pro', -apple-system, sans-serif;
+      background: linear-gradient(135deg, #0a0a0f 0%, #12121a 100%);
+      color: #e8e6e3;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: #9a9a9a;
+      text-decoration: none;
+      margin-bottom: 40px;
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+
+    .back-link:hover {
+      color: #e8e6e3;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #d4af37;
+      font-style: italic;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #9a9a9a;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    @media (max-width: 768px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      padding: 40px;
+      text-align: center;
+      transition: all 0.4s ease;
+    }
+
+    .option-card:hover {
+      border-color: rgba(212, 175, 55, 0.3);
+      transform: translateY(-4px);
+    }
+
+    .option-card--featured {
+      border-color: #d4af37;
+      background: rgba(212, 175, 55, 0.05);
+      position: relative;
+    }
+
+    .option-card--featured::before {
+      content: 'RECOMMENDED';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #d4af37;
+      color: #0a0a0f;
+      padding: 4px 16px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+
+    .option-card__icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .option-card h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    .option-card__meta {
+      color: #d4af37;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .option-card p {
+      color: #9a9a9a;
+      margin-bottom: 30px;
+      font-size: 1rem;
+    }
+
+    .option-card__features {
+      text-align: left;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .option-card__features li {
+      color: #9a9a9a;
+      padding: 8px 0;
+      padding-left: 20px;
+      position: relative;
+      list-style: none;
+    }
+
+    .option-card__features li::before {
+      content: '+';
+      position: absolute;
+      left: 0;
+      color: #d4af37;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 40px;
+      font-family: 'Source Sans Pro', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn--primary {
+      background: linear-gradient(135deg, #d4af37 0%, #c9a55c 100%);
+      color: #0a0a0f;
+    }
+
+    .btn--primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn--secondary {
+      background: transparent;
+      border: 1px solid #9a9a9a;
+      color: #e8e6e3;
+    }
+
+    .btn--secondary:hover {
+      border-color: #e8e6e3;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .dimensions-section {
+      margin-bottom: 60px;
+    }
+
+    .dimensions-section h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem;
+      text-align: center;
+      margin-bottom: 30px;
+      color: #d4af37;
+    }
+
+    .dimensions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .dimensions-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .dimensions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dimension-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 25px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .dimension-card:hover {
+      border-color: rgba(139, 92, 246, 0.3);
+      background: rgba(139, 92, 246, 0.05);
+    }
+
+    .dimension-card__number {
+      font-size: 0.8rem;
+      color: #8b5cf6;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 10px;
+    }
+
+    .dimension-card h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .dimension-card p {
+      font-size: 0.9rem;
+      color: #9a9a9a;
+    }
+
+    .warning-box {
+      background: rgba(139, 92, 246, 0.1);
+      border: 2px solid #8b5cf6;
+      padding: 30px;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .warning-box h4 {
+      color: #d4af37;
+      margin-bottom: 15px;
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .warning-box p {
+      color: #c8c8c8;
+      font-size: 1rem;
+    }
+
+    .footer-note {
+      text-align: center;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    .footer-note a {
+      color: #9a9a9a;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <a href="../index.html" class="back-link">&larr; Back to Home</a>
+
+    <div class="hero">
+      <h1>Discover Your <span>Pattern Map</span></h1>
+      <p>Understand exactly how you're wired - your survival patterns, attachment style, sabotage tendencies, and how your nervous system processes threat.</p>
+    </div>
+
+    <div class="warning-box">
+      <h4>This Is Not a Casual Quiz</h4>
+      <p>This assessment is designed for people who've been through complex trauma, narcissistic abuse, or severe relational wounds. Every question assumes dysfunction because that's what we're mapping - not whether you have patterns, but WHICH patterns you're running.</p>
+    </div>
+
+    <div class="options-grid">
+
+      <!-- Full Assessment -->
+      <div class="option-card option-card--featured">
+        <div class="option-card__icon">🪞</div>
+        <h2>Complete Pattern Map</h2>
+        <div class="option-card__meta">60 Questions | 10-12 Minutes</div>
+        <p>The comprehensive assessment that maps all 6 dimensions of your survival system in one sitting.</p>
+        <ul class="option-card__features">
+          <li>Mirror Archetype (how you protect)</li>
+          <li>Attachment Style (how you connect)</li>
+          <li>Sabotage Pattern (how you destroy)</li>
+          <li>Core Wounds (childhood origins)</li>
+          <li>Adult Trauma Layers (what you survived)</li>
+          <li>Processing Style (fight/flight/freeze/fawn)</li>
+        </ul>
+        <a href="complete-assessment.html" class="btn btn--primary">Start Full Assessment</a>
+      </div>
+
+      <!-- Quick Quizzes -->
+      <div class="option-card">
+        <div class="option-card__icon">⚡</div>
+        <h2>Individual Quizzes</h2>
+        <div class="option-card__meta">10 Questions Each | 2-3 Minutes</div>
+        <p>Explore one dimension at a time. Good if you already know some patterns and want to go deeper on a specific area.</p>
+        <ul class="option-card__features">
+          <li>Mirror Archetype Quiz</li>
+          <li>Attachment Style Quiz</li>
+          <li>Sabotage Pattern Quiz</li>
+          <li>Core Wounds Quiz</li>
+          <li>Adult Trauma Quiz</li>
+          <li>Processing Style Quiz</li>
+        </ul>
+        <a href="#individual-quizzes" class="btn btn--secondary">See Individual Quizzes</a>
+      </div>
+
+    </div>
+
+    <div class="dimensions-section" id="individual-quizzes">
+      <h3>The 6 Dimensions We Map</h3>
+      <div class="dimensions-grid">
+
+        <div class="dimension-card">
+          <div class="dimension-card__number">Dimension 1</div>
+          <h4>Mirror Archetype</h4>
+          <p>How you survive relationships - Fixer, Analyzer, Chameleon, Performer, Vanisher, or Warrior</p>
+        </div>
+
+        <div class="dimension-card">
+          <div class="dimension-card__number">Dimension 2</div>
+          <h4>Attachment Style</h4>
+          <p>How you learned to connect - Anxious, Avoidant, Disorganized, or Secure</p>
+        </div>
+
+        <div class="dimension-card">
+          <div class="dimension-card__number">Dimension 3</div>
+          <h4>Sabotage Pattern</h4>
+          <p>How you blow up good things - Testing, Anticipating, Preemptive, Abandoning, Recreating, Performing</p>
+        </div>
+
+        <div class="dimension-card">
+          <div class="dimension-card__number">Dimension 4</div>
+          <h4>Core Wounds</h4>
+          <p>What hurt you first - Neglect, Conditional Love, Inconsistent Care, Parentification</p>
+        </div>
+
+        <div class="dimension-card">
+          <div class="dimension-card__number">Dimension 5</div>
+          <h4>Adult Trauma</h4>
+          <p>What you survived after childhood - Narcissistic Abuse, Betrayal, Abandonment, Coercive Control</p>
+        </div>
+
+        <div class="dimension-card">
+          <div class="dimension-card__number">Dimension 6</div>
+          <h4>Processing Style</h4>
+          <p>How your nervous system responds - Fight, Flight, Freeze, or Fawn</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-bottom: 40px;">
+      <p style="color: #9a9a9a; margin-bottom: 20px;">Ready to see your complete pattern map?</p>
+      <a href="complete-assessment.html" class="btn btn--primary">Take the Full Assessment</a>
+    </div>
+
+    <div class="footer-note">
+      <p>After completing the assessment, you'll receive personalized program recommendations based on your unique pattern combination.</p>
+      <p style="margin-top: 15px;">Need crisis support? <a href="../resources/crisis-emergency-toolkit.md">Crisis Resources</a> | <a href="../index.html">Back to Programs</a></p>
+    </div>
+
+  </div>
+
+</body>
+</html>
+
